@@ -53,7 +53,7 @@ h1{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-siz
 .line li.end::after{display:none}
 .line .end .ring{background:var(--yellow);border-color:#fff}
 .line .end .ring i{font-size:11px;letter-spacing:.02em}
-.ring{width:48px;height:48px;border-radius:50%;border:9px solid var(--c);background:#fff;color:var(--navy);display:grid;place-items:center;position:relative;z-index:1;flex:none}
+.ring{width:48px;height:48px;border-radius:50%;border:9px solid var(--c);background:#fff;color:var(--navy);display:grid;place-items:center;position:relative;z-index:2;flex:none;transition:box-shadow .4s}
 .ring i{font-style:normal;font-weight:800;font-size:17px;line-height:1}
 .line .kj{display:block;margin-top:18px;font-size:24px;line-height:1.1}
 .line b{display:block;font-size:19px;font-weight:700;margin-top:2px}
@@ -400,6 +400,14 @@ h3{font-weight:800}
 @media (max-width:1100px){.tapes{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.passes{grid-template-columns:1fr}.tapes{grid-template-columns:repeat(2,1fr)}.vhs{min-height:230px}}
 @media (prefers-reduced-motion:reduce){.codes i{animation:none}}
+
+/* stations light up when the train arrives */
+.stop .ring{z-index:3}
+.ring.lit{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 22px 6px color-mix(in srgb,var(--c) 55%,transparent)}
+.ring.arrive{animation:station .9s ease-out}
+@keyframes station{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent),0 0 0 0 transparent}40%{box-shadow:0 0 0 14px color-mix(in srgb,var(--c) 0%,transparent),0 0 30px 10px color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 22px 6px color-mix(in srgb,var(--c) 55%,transparent)}}
+.ring.arrive i{animation:bump .5s ease}
+.line .end .ring.lit{box-shadow:0 0 0 6px #FFD40055,0 0 26px 8px #FFD400aa}
 /* ---------- motion and play ---------- */
 .now{display:inline-flex;align-items:center;gap:8px;margin-left:14px;font-size:14px;font-weight:600;color:var(--soft);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .now.on{opacity:1;transform:none}
@@ -416,10 +424,9 @@ h1 .ch{display:inline-block}
 @keyframes pop{from{transform:scale(0)}}
 .go .line li>span:not(.ring),.go .line li>b{animation:fade .6s ease both;animation-delay:calc(.7s + var(--i)*.16s)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.hero-train{position:absolute;top:13px;left:0;width:44px;height:22px;border-radius:11px;background:var(--yellow);box-shadow:inset 0 0 0 3px var(--navy);z-index:2;opacity:0;pointer-events:none}
+.hero-train{position:absolute;top:13px;left:0;width:44px;height:22px;border-radius:11px;background:var(--yellow);box-shadow:inset 0 0 0 3px var(--navy);z-index:1;opacity:0;pointer-events:none;will-change:transform}
 .hero-train::before,.hero-train::after{content:"";position:absolute;top:6px;width:8px;height:6px;border-radius:2px;background:var(--navy)}
 .hero-train::before{left:10px}.hero-train::after{left:24px}
-.go .hero-train{animation:ride 3.2s cubic-bezier(.5,0,.3,1) 1.7s both}
 @keyframes ride{0%{opacity:0;transform:translateX(0)}8%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translateX(var(--w))}}
 .line{position:relative}
 .cost .num{display:inline-block}
@@ -431,7 +438,7 @@ h1 .ch{display:inline-block}
 .stop::before{opacity:.22}
 .stop::after{content:"";position:absolute;left:19px;top:44px;width:10px;height:calc((100% - 44px)*var(--f,0));background:var(--c)}
 .pre::before,.pre::after{display:none}
-.train{position:absolute;left:12px;top:0;width:24px;height:50px;border-radius:12px;background:var(--yellow);box-shadow:inset 0 0 0 3px var(--navy),0 6px 14px rgba(10,31,61,.25);z-index:3;pointer-events:none;will-change:transform}
+.train{position:absolute;left:12px;top:0;width:24px;height:50px;border-radius:12px;background:var(--yellow);box-shadow:inset 0 0 0 3px var(--navy),0 6px 14px rgba(10,31,61,.25);z-index:2;pointer-events:none;will-change:transform}
 .train::before,.train::after{content:"";position:absolute;left:7px;width:10px;height:8px;border-radius:2px;background:var(--navy)}
 .train::before{top:10px}.train::after{top:24px}
 .day{transition:opacity .4s}
@@ -823,6 +830,20 @@ document.querySelectorAll('.line li').forEach((li,i)=>li.style.setProperty('--i'
 const hl = document.querySelector('.line'), ht = document.querySelector('.hero-train');
 const setW = () => ht.style.setProperty('--w', (hl.querySelector('.end').offsetLeft+2)+'px'); setW(); addEventListener('resize', setW);
 requestAnimationFrame(()=>document.querySelector('.hero').classList.add('go'));
+/* hero train: stops at every station, hides behind the ring, the ring lights up */
+(()=>{ if(calm || matchMedia('(max-width:900px)').matches) return;
+  const rings=[...hl.querySelectorAll('.ring')], lr=hl.getBoundingClientRect();
+  const xs=rings.map(r=>{ const b=r.getBoundingClientRect(); return b.left-lr.left+b.width/2-22; });
+  const light=r=>{ r.classList.add('lit','arrive'); setTimeout(()=>r.classList.remove('arrive'),900); };
+  const MOVE=520, DWELL=260; let seg=0, t0=null;
+  setTimeout(()=>{ ht.style.opacity=1; light(rings[0]); ht.style.transform=`translateX(${xs[0]}px)`;
+    const step=now=>{ if(t0===null) t0=now; const el=now-t0;
+      if(el<MOVE){ const p=el/MOVE, k=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; ht.style.transform=`translateX(${xs[seg]+(xs[seg+1]-xs[seg])*k}px)`; }
+      else if(el<MOVE+DWELL){ if(!rings[seg+1].classList.contains('lit')) { ht.style.transform=`translateX(${xs[seg+1]}px)`; light(rings[seg+1]); } }
+      else { seg++; t0=now; if(seg>=xs.length-1){ ht.style.transition='opacity .4s'; ht.style.opacity=0; return; } }
+      requestAnimationFrame(step); };
+    setTimeout(()=>requestAnimationFrame(step),DWELL); }, 1900);
+})();
 /* countdown */
 (()=>{ const el=document.querySelector('.count'), dep=new Date('2027-04-12T00:00:00+02:00'), days=Math.ceil((dep-new Date())/864e5);
   if(days>1){ el.innerHTML=`<b>${days}</b> days to go`; el.hidden=false; } else if(days===1){ el.innerHTML='<b>1</b> day to go. Pack the noodles'; el.hidden=false; } })();
@@ -840,6 +861,7 @@ function travel(){
   const pos = Math.max(start, Math.min(end, y - r.top));
   train.style.transform = `translateY(${pos-25}px)`;
   train.style.opacity = (y > first.top-40 && y < r.bottom) ? 1 : 0;
+  for(const s of stops){ const rg=s.querySelector('.ring'), rb=rg.getBoundingClientRect(), on=y>rb.top+rb.height/2; if(on!==rg.classList.contains('lit')){ rg.classList.toggle('lit',on); if(on && !calm){ rg.classList.add('arrive'); setTimeout(()=>rg.classList.remove('arrive'),900); } } }
   for(const s of stops){ const b = s.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (y - b.top - 44)/(b.height - 44))); s.style.setProperty('--f', calm?1:f); }
   let here = null, inStop = null;
   for(const d of dayEls){ const b = d.getBoundingClientRect(); if(b.top < y) here = d; }
