@@ -553,14 +553,14 @@ function calc(){
 }
 function put(el, v){
   const fl = el.dataset.k==='sum:flights';
-  el.innerHTML = yen(v) + (el.classList.contains('e') ? '<small>' + (fl ? '€2,159' : eur(v)) + '</small>' : '');
+  el.innerHTML = (fl ? '€2,159' : eur(v)) + (el.classList.contains('e') ? '<small>' + yen(v) + '</small>' : '');
 }
 function render(){
   const c = calc();
   document.querySelectorAll('[data-k]').forEach(el=>{
     const k = el.dataset.k;
-    if(k==='eur:total') el.textContent = 'about ' + eur(c['sum:total']);
-    else if(k==='pp') el.textContent = yen(c['sum:total']/2) + ' each, about ' + eur(c['sum:total']/2);
+    if(k==='eur:total') el.textContent = yen(c['sum:total']);
+    else if(k==='pp') el.textContent = eur(c['sum:total']/2) + ' each, ' + yen(c['sum:total']/2);
     else if(c[k]!==undefined) put(el, c[k]);
   });
   document.querySelectorAll('[data-y]').forEach(el=>put(el, +el.dataset.y));
