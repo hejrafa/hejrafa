@@ -221,6 +221,11 @@ h3{font-weight:800}
 .sleep li.on{border-radius:999px}
 .book li{border-radius:999px}
 @media (max-width:640px){.sleep li.on,.book li{border-radius:18px}}
+
+/* ticket stub look for the stay, trains, around box */
+.fig>div{position:relative}
+.fig>div+div::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;margin-left:-1.5px;background:radial-gradient(circle,var(--c) 1.4px,transparent 1.8px) 0 0/3px 8px repeat-y;opacity:.9}
+.fig>div+div::after{content:"";position:absolute;left:-8px;top:-1px;bottom:-1px;width:16px;background:radial-gradient(circle at 50% 0,var(--paper) 7.5px,transparent 8px),radial-gradient(circle at 50% 100%,var(--paper) 7.5px,transparent 8px)}
 /* ---------- motion and play ---------- */
 .now{display:inline-flex;align-items:center;gap:8px;margin-left:14px;font-size:14px;font-weight:600;color:var(--soft);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .now.on{opacity:1;transform:none}
