@@ -139,18 +139,6 @@ h3{font-weight:800}
 .ryo em{font-style:normal;font-weight:700;text-align:right}
 
 /* coffee, snacks */
-.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
-.cols3{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px}
-.cols4 h3,.cols3 h3{font-size:24px;padding-bottom:4px;margin-bottom:6px}
-.cols4 li{padding:10px 0}
-.cols4 b{display:block;font-weight:700}
-.cols4 span{font-size:15px;color:var(--muted)}
-.cols3 li{padding:9px 0;font-weight:500}
-.pimp{margin-top:56px}
-.pimp h3{font-size:24px;padding-bottom:4px}
-.pimp li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:12px 0}
-.pimp b{font-weight:700}
-.pimp span{color:var(--muted)}
 .notes{padding:84px 0 100px}
 .notes summary{cursor:pointer;font-weight:700;font-size:18px}
 .notes p{margin:14px 0}
@@ -189,9 +177,6 @@ h3{font-weight:800}
  .fig dd{font-size:17px}
  .days>li{grid-template-columns:64px 1fr}
  .dd b{font-size:38px}
- .cols4{grid-template-columns:1fr 1fr}
- .cols3{grid-template-columns:1fr;gap:28px}
- .pimp li{grid-template-columns:1fr;gap:2px}
  .ryo li{grid-template-columns:1fr auto}
  .ryo span{grid-column:1;grid-row:2}
  .src{columns:1}
@@ -246,6 +231,63 @@ h3{font-weight:800}
 .todo .dd{display:flex;flex-direction:column;align-items:flex-start}
 .todo .dd b{color:var(--c)}
 @media (max-width:700px){.sleep .bh small{display:none}.sleep{padding:16px;border-radius:22px}.cards{grid-template-columns:1fr 1fr}.cards b{font-size:16.5px}.cards .ln{font-size:13.5px}.bh h4{font-size:22px}.todo .days>li{padding:14px 16px}}
+/* coffee passport */
+.lead{color:var(--muted);font-weight:600;margin:-26px 0 26px}
+.lead b{color:var(--ink)}
+.passport{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:16px}
+.pc{background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:26px;padding:22px}
+.pc h3{display:flex;align-items:baseline;gap:10px;font-size:26px;font-weight:800;margin-bottom:14px}
+.pc h3 .kj{color:var(--c);font-size:30px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stamps li{position:relative;background:#fff;border-radius:18px;padding:14px 14px 16px;min-height:110px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.stamps li:hover{transform:translateY(-3px) rotate(-1deg)}
+.stamps li::before{content:"";position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c) 45%,#fff)}
+.stamps b{font-size:16.5px;line-height:1.2}
+.stamps small{font-size:13.5px;margin-top:2px}
+.seal{position:absolute;top:8px;right:8px;width:48px;height:48px;border-radius:50%;border:3px solid var(--c);color:var(--c);display:grid;place-items:center;font:700 22px/1 "Zen Kaku Gothic New",sans-serif;opacity:0;transform:scale(2) rotate(-30deg);mix-blend-mode:multiply}
+.stamps li[aria-checked="true"] .seal{opacity:.9;transform:scale(1) rotate(-12deg);transition:transform .28s cubic-bezier(.5,1.8,.6,1),opacity .1s}
+/* snacks */
+.snk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.snk h3,.pimp h3{font-size:28px;font-weight:800;margin-bottom:30px}
+.pack,.konbini{border-radius:26px;padding:24px}
+.pack{background:#fff}
+.konbini{background:var(--navy);color:#fff}
+.konbini .lead{color:var(--soft)}
+.pack ul{display:flex;flex-wrap:wrap;gap:8px}
+.pk{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 "Archivo",sans-serif;padding:11px 16px 11px 11px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .2s,transform .15s}
+.pk:active{transform:scale(.96)}
+.pk i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--soft);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.pk[aria-pressed="true"]{background:#E3F4E8}
+.pk[aria-pressed="true"] i{background:#00A040;box-shadow:none}
+.pk[aria-pressed="true"] i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
+.konbini ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.konbini li{background:var(--k);color:var(--ink);border-radius:20px;padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.konbini li:hover{transform:rotate(0) scale(1.06)}
+.konbini .kj{font-size:19px;line-height:1.15}
+.konbini b{font-size:15px}
+/* noodle lab */
+.pimp{margin-top:16px;background:#FFF4DE;border-radius:26px;padding:24px}
+.lab{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.bowl svg{width:100%;display:block;overflow:visible}
+.tp{opacity:0;transform:translateY(-90px);transition:opacity .2s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.tp.on{opacity:1;transform:none}
+.steam2{opacity:.35;transition:opacity .3s}
+.lab.hot .steam2{opacity:1;animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{50%{transform:translateY(-6px)}}
+.tops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tp-b{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 "Archivo",sans-serif;padding:10px 14px 10px 10px;border-radius:999px;border:2px solid transparent;background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .2s}
+.tp-b:active{transform:scale(.94)}
+.tp-b[aria-pressed="true"]{border-color:var(--ink)}
+.sw{width:18px;height:18px;border-radius:50%}
+.sw-furikake{background:conic-gradient(#2F6B3A 0 33%,#E08A2E 0 66%,#1C1C1C 0)}
+.sw-nori{background:#1F3B2E}.sw-sesame{background:#F3E3B5;box-shadow:inset 0 0 0 2px #E0CB8E}.sw-onion{background:#9A5B21}.sw-chili{background:#D7261E}.sw-butter{background:#FFE27A;box-shadow:inset 0 0 0 2px #E6C24A}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.steps li{background:#fff;border-radius:20px;padding:16px 18px}
+.steps .sn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F08300;color:#fff;font-weight:800;font-size:15px;margin-bottom:10px}
+.steps b{display:block;font-size:17px;margin-bottom:2px}
+.steps span:not(.sn){color:var(--muted);font-size:15px}
+@media (max-width:900px){.passport,.snk{grid-template-columns:1fr}.lab{grid-template-columns:1fr;gap:16px}.bowl{max-width:220px;margin:0 auto}.steps{grid-template-columns:1fr 1fr}.stamps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.lab.hot .steam2{animation:none}}
 /* ---------- motion and play ---------- */
 .now{display:inline-flex;align-items:center;gap:8px;margin-left:14px;font-size:14px;font-weight:600;color:var(--soft);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .now.on{opacity:1;transform:none}
@@ -313,7 +355,7 @@ h1 .ch{display:inline-block}
 @keyframes bob{50%{transform:translateY(-3px) rotate(-2deg)}}
 .boiling .steam i:nth-child(2){animation-delay:.6s}.boiling .steam i:nth-child(3){animation-delay:1.2s}
 @keyframes steam{0%{opacity:0;transform:translateY(0) scaleY(.6)}30%{opacity:.8}100%{opacity:0;transform:translateY(-34px) scaleY(1.2) translateX(4px)}}
-.timer button{font:700 16px/1 "Archivo",sans-serif;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:14px 18px;cursor:pointer}
+.timer button{font:700 16px/1 "Archivo",sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 18px;cursor:pointer}
 .timer p{color:var(--muted);font-weight:600}
 .timer .done{color:var(--ink);font-size:21px;font-weight:800}
 @media (max-width:900px){
@@ -536,17 +578,43 @@ h1 .ch{display:inline-block}
 
 <section class="s" id="coffee"><div class="wrap">
  <h2>Coffee</h2>
- <div class="cols4"><div><h3>Tokyo</h3><ul><li><b>Koffee Mameya Kakeru</b><span>World top 30</span></li><li><b>Glitch</b><span>Light roasts</span></li><li><b>Leaves</b><span>Ryogoku</span></li><li><b>Fuglen</b><span>Asakusa, near Kuramae</span></li><li><b>Onibus</b><span>Nakameguro</span></li><li><b>Café Bach</b><span>Classic, since 1968</span></li></ul></div><div><h3>Kyoto</h3><ul><li><b>Weekenders</b><span>Tominokoji</span></li><li><b>Kurasu</b><span>Roaster</span></li><li><b>% Arabica</b><span>Arashiyama</span></li><li><b>Café Seberg</b><span>Relaxed</span></li></ul></div><div><h3>Osaka</h3><ul><li><b>ULT Coffee Roasters</b><span>World top 30</span></li><li><b>Mel Coffee Roasters</b><span>Asia top 100</span></li></ul></div></div>
+ <p class="lead">Your coffee passport. Tap a café once you've had a cup there. <b data-cfp></b></p>
+ <div class="passport"><div class="pc" style="--c:#00A040"><h3><span class="kj">東京</span>Tokyo</h3><ul class="stamps"><li role="checkbox" aria-checked="false" tabindex="0" data-cf="0"><b>Koffee Mameya Kakeru</b><small>World top 30</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="1"><b>Glitch</b><small>Light roasts</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="2"><b>Leaves</b><small>Ryogoku</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="3"><b>Fuglen</b><small>Asakusa, near Kuramae</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="4"><b>Onibus</b><small>Nakameguro</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="5"><b>Café Bach</b><small>Classic, since 1968</small><span class="seal" aria-hidden="true">飲</span></li></ul></div><div class="pc" style="--c:#E60012"><h3><span class="kj">京都</span>Kyoto</h3><ul class="stamps"><li role="checkbox" aria-checked="false" tabindex="0" data-cf="6"><b>Weekenders</b><small>Tominokoji</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="7"><b>Kurasu</b><small>Roaster</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="8"><b>% Arabica</b><small>Arashiyama</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="9"><b>Café Seberg</b><small>Relaxed</small><span class="seal" aria-hidden="true">飲</span></li></ul></div><div class="pc" style="--c:#F08300"><h3><span class="kj">大阪</span>Osaka</h3><ul class="stamps"><li role="checkbox" aria-checked="false" tabindex="0" data-cf="10"><b>ULT Coffee Roasters</b><small>World top 30</small><span class="seal" aria-hidden="true">飲</span></li><li role="checkbox" aria-checked="false" tabindex="0" data-cf="11"><b>Mel Coffee Roasters</b><small>Asia top 100</small><span class="seal" aria-hidden="true">飲</span></li></ul></div></div>
 </div></section>
 
 <section class="s" id="snacks"><div class="wrap">
  <h2>Snacks</h2>
- <div class="cols3">
-  <div><h3>On the plane</h3><ul><li>Cup noodles, no meat on the label</li><li>Roasted nuts</li><li>Dark chocolate</li><li>Gummy bears</li><li>Pretzel sticks</li><li>Ginger candy</li><li>Electrolyte tabs</li></ul></div>
-  <div><h3>At the konbini</h3><ul><li>Onigiri</li><li>Tamago sando</li><li>Seasonal Kit Kats</li><li>Uchi Café desserts</li><li>Hojicha sweets</li></ul></div>
+ <div class="snk">
+  <div class="pack"><h3>Pack for the plane</h3><p class="lead">Tap what's in the bag. <b data-pkp></b></p><ul><li><button type="button" class="pk" aria-pressed="false" data-pk="0"><i aria-hidden="true"></i>Cup noodles, no meat on the label</button></li><li><button type="button" class="pk" aria-pressed="false" data-pk="1"><i aria-hidden="true"></i>Roasted nuts</button></li><li><button type="button" class="pk" aria-pressed="false" data-pk="2"><i aria-hidden="true"></i>Dark chocolate</button></li><li><button type="button" class="pk" aria-pressed="false" data-pk="3"><i aria-hidden="true"></i>Gummy bears</button></li><li><button type="button" class="pk" aria-pressed="false" data-pk="4"><i aria-hidden="true"></i>Pretzel sticks</button></li><li><button type="button" class="pk" aria-pressed="false" data-pk="5"><i aria-hidden="true"></i>Ginger candy</button></li><li><button type="button" class="pk" aria-pressed="false" data-pk="6"><i aria-hidden="true"></i>Electrolyte tabs</button></li></ul></div>
+  <div class="konbini"><h3>Konbini run</h3><p class="lead">First thing after landing.</p><ul><li style="--k:#FFD400;--r:-4deg"><span class="kj">おにぎり</span><b>Onigiri</b></li><li style="--k:#FF8FA3;--r:3deg"><span class="kj">たまごサンド</span><b>Tamago sando</b></li><li style="--k:#7ED3C4;--r:-2deg"><span class="kj">期間限定</span><b>Seasonal Kit Kats</b></li><li style="--k:#B9D7FF;--r:4deg"><span class="kj">スイーツ</span><b>Uchi Café desserts</b></li><li style="--k:#F7B267;--r:-3deg"><span class="kj">ほうじ茶</span><b>Hojicha sweets</b></li></ul></div>
  </div>
  <div class="pimp"><h3>Pimp the cup noodles</h3>
-  <div class="timer"><div class="cup"><svg viewBox="0 0 86 86" aria-hidden="true"><circle class="bg" cx="43" cy="43" r="37"/><circle class="fg" cx="43" cy="43" r="37"/></svg><b>3:00</b></div><button type="button">Start the 3 minutes</button><p aria-live="polite"></p></div><ul><li><b>Bring</b><span>Furikake, nori strips, sesame seeds, crispy fried onions, chili flakes. Dry, in one zip bag.</span></li><li><b>Ask</b><span>Hot water once the meal service is done.</span></li><li><b>Wait</b><span>Fill to the line, weigh the lid down with the tray fork, give it 3 minutes.</span></li><li><b>Stir in</b><span>A butter pat from your meal tray, on shoyu or miso flavors.</span></li><li><b>Thicker broth</b><span>Fill a little under the line.</span></li></ul></div>
+  <div class="lab">
+   <div class="bowl">
+    <svg viewBox="0 0 240 260" aria-hidden="true">
+     <g class="steam2"><path d="M88 40 q-10 -14 0 -28 M120 36 q-10 -14 0 -28 M152 40 q-10 -14 0 -28" fill="none" stroke="#B8C3D6" stroke-width="6" stroke-linecap="round"/></g>
+     <path d="M30 70 h180 l-22 170 q-2 12 -14 12 h-108 q-12 0 -14 -12z" fill="#fff" stroke="#0A1F3D" stroke-width="6" stroke-linejoin="round"/>
+     <path d="M40 120 h160 l-5 40 h-150z" fill="#E60012"/>
+     <text x="120" y="150" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700" font-size="24" fill="#fff">ラーメン</text>
+     <ellipse cx="120" cy="72" rx="90" ry="16" fill="#E8A54B" stroke="#0A1F3D" stroke-width="6"/>
+     <path d="M52 72 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#F7D488" stroke-width="5" stroke-linecap="round"/>
+     <g class="tp" data-tp="furikake"><circle cx="70" cy="70" r="3" fill="#2F6B3A"/><circle cx="95" cy="66" r="3" fill="#E08A2E"/><circle cx="130" cy="74" r="3" fill="#1C1C1C"/><circle cx="160" cy="68" r="3" fill="#2F6B3A"/><circle cx="110" cy="78" r="3" fill="#E08A2E"/><circle cx="175" cy="75" r="3" fill="#1C1C1C"/></g>
+     <g class="tp" data-tp="nori"><rect x="78" y="56" width="10" height="26" rx="2" fill="#1F3B2E" transform="rotate(-14 83 69)"/><rect x="142" y="58" width="10" height="26" rx="2" fill="#1F3B2E" transform="rotate(12 147 71)"/></g>
+     <g class="tp" data-tp="sesame"><ellipse cx="85" cy="76" rx="3" ry="1.6" fill="#F3E3B5"/><ellipse cx="118" cy="64" rx="3" ry="1.6" fill="#F3E3B5"/><ellipse cx="138" cy="79" rx="3" ry="1.6" fill="#F3E3B5"/><ellipse cx="168" cy="64" rx="3" ry="1.6" fill="#F3E3B5"/><ellipse cx="100" cy="70" rx="3" ry="1.6" fill="#F3E3B5"/></g>
+     <g class="tp" data-tp="onion"><path d="M96 60 q6 -6 12 0 M150 74 q6 -6 12 0 M66 78 q6 -6 12 0 M124 70 q6 -6 12 0" fill="none" stroke="#9A5B21" stroke-width="4" stroke-linecap="round"/></g>
+     <g class="tp" data-tp="chili"><rect x="88" y="72" width="5" height="3" fill="#D7261E"/><rect x="128" y="60" width="5" height="3" fill="#D7261E"/><rect x="150" y="80" width="5" height="3" fill="#D7261E"/><rect x="74" y="62" width="5" height="3" fill="#D7261E"/><rect x="172" y="70" width="5" height="3" fill="#D7261E"/></g>
+     <g class="tp" data-tp="butter"><rect x="108" y="58" width="26" height="18" rx="4" fill="#FFE27A" stroke="#0A1F3D" stroke-width="3"/></g>
+     <path d="M150 54 l40 -36 l14 10 l-34 34z" fill="#FFD400" stroke="#0A1F3D" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+   </div>
+   <div class="labr">
+    <p class="lead">Bring these dry, in one zip bag. Tap to drop them in.</p>
+    <div class="tops"><button type="button" class="tp-b" aria-pressed="false" data-tp="furikake"><i class="sw sw-furikake" aria-hidden="true"></i>Furikake</button><button type="button" class="tp-b" aria-pressed="false" data-tp="nori"><i class="sw sw-nori" aria-hidden="true"></i>Nori strips</button><button type="button" class="tp-b" aria-pressed="false" data-tp="sesame"><i class="sw sw-sesame" aria-hidden="true"></i>Sesame</button><button type="button" class="tp-b" aria-pressed="false" data-tp="onion"><i class="sw sw-onion" aria-hidden="true"></i>Fried onions</button><button type="button" class="tp-b" aria-pressed="false" data-tp="chili"><i class="sw sw-chili" aria-hidden="true"></i>Chili flakes</button><button type="button" class="tp-b" aria-pressed="false" data-tp="butter"><i class="sw sw-butter" aria-hidden="true"></i>Butter from the tray</button></div>
+    <div class="timer"><div class="cup"><svg viewBox="0 0 86 86" aria-hidden="true"><circle class="bg" cx="43" cy="43" r="37"/><circle class="fg" cx="43" cy="43" r="37"/></svg><b>3:00</b></div><button type="button">Start the 3 minutes</button><p aria-live="polite"></p></div>
+   </div>
+  </div>
+  <ol class="steps"><li><span class="sn">1</span><b>Ask</b><span>Hot water once the meal service is done.</span></li><li><span class="sn">2</span><b>Wait</b><span>Fill to the line, weigh the lid down with the tray fork, give it 3 minutes.</span></li><li><span class="sn">3</span><b>Stir in</b><span>A butter pat from your meal tray, on shoyu or miso flavors.</span></li><li><span class="sn">4</span><b>Thicker broth</b><span>Fill a little under the line.</span></li></ol>
+ </div>
 </div></section>
 
 <section class="notes"><div class="wrap">
@@ -754,15 +822,30 @@ function spin(){ if(busy) return; busy=true; turns++;
   setTimeout(()=>{ cap.classList.add('pop'); const r=cap.getBoundingClientRect(); petals(r.left+22,r.top+22,10); reveal(); },1250);
   setTimeout(()=>cap.classList.remove('drop','pop'),2000); }
 gm.addEventListener('click',spin); gm.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); spin(); } });
+/* coffee passport + packing list */
+function tickList(sel, key, attr, progSel, label){
+  let on=[]; try{ on=JSON.parse(localStorage.getItem(key)||'[]'); }catch(_){}
+  const els=[...document.querySelectorAll(sel)], prog=document.querySelector(progSel);
+  const paint=()=>{ els.forEach((el,i)=>el.setAttribute(attr, String(on.includes(i)))); prog.textContent=label(on.length, els.length); };
+  els.forEach((el,i)=>{ const go=()=>{ on=on.includes(i)?on.filter(x=>x!==i):[...on,i]; try{ localStorage.setItem(key,JSON.stringify(on)); }catch(_){} paint();
+      if(on.includes(i)){ const r=el.getBoundingClientRect(); petals(r.right-30, r.top+30, 8); } };
+    el.addEventListener('click',go); if(el.tagName==='LI') el.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); go(); } }); });
+  paint(); }
+tickList('.stamps li','jp-coffee','aria-checked','[data-cfp]',(n,t)=>n===t?`All ${t} cups. Legend.`:`${n} of ${t} cups.`);
+tickList('.pk','jp-pack','aria-pressed','[data-pkp]',(n,t)=>n===t?'All packed.':`${n} of ${t} packed.`);
+/* noodle lab toppings */
+document.querySelectorAll('.tp-b').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on));
+  document.querySelector(`.tp[data-tp="${b.dataset.tp}"]`).classList.toggle('on',on); }));
 /* cup noodle timer */
 (()=>{ const box=document.querySelector('.timer'), btn=box.querySelector('button'), out=box.querySelector('.cup b'), msg=box.querySelector('p'),
   fg=box.querySelector('.fg'), C=2*Math.PI*37; fg.style.strokeDasharray=C; fg.style.strokeDashoffset=0;
   let id=null, end=0;
   const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
   function tick(){ const left=Math.max(0,Math.ceil((end-Date.now())/1000)); out.textContent=fmt(left); fg.style.strokeDashoffset=C*(1-left/180);
-    if(left===0){ clearInterval(id); id=null; box.classList.remove('boiling'); btn.textContent='Again'; msg.innerHTML='<span class="done">Itadakimasu.</span>'; } }
+    if(left===0){ clearInterval(id); id=null; box.classList.remove('boiling'); document.querySelector('.lab').classList.remove('hot'); btn.textContent='Again'; msg.innerHTML='<span class="done">Itadakimasu.</span>'; } }
   btn.addEventListener('click',()=>{ if(id){ clearInterval(id); id=null; box.classList.remove('boiling'); out.textContent='3:00'; fg.style.strokeDashoffset=0; btn.textContent='Start the 3 minutes'; msg.textContent=''; return; }
-    end=Date.now()+180000; box.classList.add('boiling'); btn.textContent='Stop'; msg.textContent='Lid down. Weigh it with the tray fork.'; id=setInterval(tick,250); tick(); });
+    end=Date.now()+180000; box.classList.add('boiling'); document.querySelector('.lab').classList.add('hot'); btn.textContent='Stop'; msg.textContent='Lid down. Weigh it with the tray fork.'; id=setInterval(tick,250); tick(); });
 })();
 </script>
 </body>
