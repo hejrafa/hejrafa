@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico?v=20260526a" sizes="any">
+<link rel="icon" href="/favicon.svg?v=20260526a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/hej-logo.svg">
+<title>Japan 2027 - hejrafa</title>
+<style>
+@font-face{font-family:"Archivo";src:url("/japan/assets/fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url("/japan/assets/fonts/zen-kaku-gothic-new-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--ink:#0B1B33;--navy:#0A1F3D;--paper:#F3F5F7;--card:#fff;--rule:#D7DCE3;--muted:#5B6678;--yellow:#FFD400;--soft:#B8C3D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 17px/1.5 "Archivo","Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid #0072BC;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+small{font-size:13px;color:var(--muted);font-weight:500}
+.kj{font-family:"Zen Kaku Gothic New","Archivo",sans-serif;font-weight:700}
+
+/* top bar with the running total */
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.mark{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.bar-r{display:flex;align-items:center;gap:20px}
+.tot{display:flex;align-items:baseline;gap:10px}
+.tot span{font-size:14px;color:var(--soft)}
+.tot b{font-size:24px;font-weight:800}
+.tot b small{color:var(--soft);margin-left:8px;font-size:14px}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.35)}
+.seg button{font:600 14px/1 "Archivo",sans-serif;background:transparent;color:inherit;border:0;padding:10px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid rgba(255,255,255,.35)}
+.seg button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
+.s .seg{border-color:var(--ink)}
+.s .seg button+button{border-left-color:var(--ink)}
+.s .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* hero: the whole trip as one line */
+.hero{background:var(--navy);color:#fff;padding-top:56px}
+.dates{font-size:19px;font-weight:500;color:var(--soft);line-height:1.4}
+h1{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(60px,21vw,280px);line-height:.8;letter-spacing:-.035em;margin:28px 0 64px -.04em}
+.line{display:flex;padding-bottom:64px}
+.line li{flex:1;position:relative;padding-right:10px}
+.line li:last-child{flex:0 0 120px}
+.line li::after{content:"";position:absolute;top:19px;left:48px;right:0;height:10px;background:var(--c)}
+.line li:last-child::after{right:auto;width:48px}
+.ring{width:48px;height:48px;border-radius:50%;border:9px solid var(--c);background:#fff;color:var(--navy);display:grid;place-items:center;position:relative;z-index:1;flex:none}
+.ring i{font-style:normal;font-weight:800;font-size:17px;line-height:1}
+.line .kj{display:block;margin-top:18px;font-size:24px;line-height:1.1}
+.line b{display:block;font-size:19px;font-weight:700;margin-top:2px}
+.line .dt,.line .nt{display:block;font-size:15px;color:var(--soft)}
+.line .dt{margin-top:6px}
+.paving{height:30px;background-color:var(--yellow);background-image:radial-gradient(circle at 50% 50%,rgba(10,31,61,.38) 0 3.2px,transparent 3.8px);background-size:15px 15px}
+
+/* sections */
+.s{padding:92px 0 20px}
+h2{font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(60px,10vw,112px);line-height:.88;letter-spacing:-.005em;margin-bottom:44px}
+h3{font-weight:800}
+.fine{font-size:14px;color:var(--muted);margin-top:18px;max-width:60ch}
+.fine input{font:600 14px "Archivo",sans-serif;width:64px;padding:3px 6px;border:1px solid var(--ink);background:#fff;color:var(--ink);margin:0 2px}
+
+/* cost */
+.cost{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+.big .lbl{display:block;font-size:16px;color:var(--muted);margin-bottom:6px}
+.num{display:block;font-stretch:90%;font-variation-settings:"wdth" 90;font-weight:800;font-size:clamp(54px,8vw,96px);line-height:1;letter-spacing:-.02em}
+.eur{display:block;font-size:28px;font-weight:600;margin-top:8px}
+.pp{display:block;color:var(--muted);margin-top:4px}
+.big .seg{margin-top:28px}
+.bars li{margin-bottom:22px}
+.bars .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
+.bars .r b{font-size:22px;font-weight:700}
+.bars .r b small{margin-left:8px}
+.track{display:block;height:16px;background:#E2E6EB;margin-top:6px}
+.track u{display:block;height:100%;background:var(--c);transition:width .35s ease;text-decoration:none}
+
+/* book by */
+.book li{display:grid;grid-template-columns:170px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.book li:last-child{border-bottom:1px solid var(--rule)}
+.bw{justify-self:start;background:var(--yellow);font-weight:700;padding:3px 12px;font-size:16px}
+.bt{font-size:19px;font-weight:600}
+.book .m{font-weight:700;font-size:19px;text-align:right}
+.free{color:var(--muted);font-weight:600}
+.know{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.know li{border-top:6px solid var(--ink);padding-top:12px}
+.know b{display:block;font-size:20px;font-weight:800;margin-bottom:4px}
+.know span{color:var(--muted);font-size:16px}
+
+/* route */
+.stop{position:relative;display:grid;grid-template-columns:72px 1fr;padding-bottom:56px}
+.stop::before{content:"";position:absolute;left:19px;top:44px;bottom:0;width:10px;background:var(--c)}
+.stop:last-of-type{padding-bottom:12px}
+.stop .ring{border-color:var(--c);background:var(--paper);color:var(--ink)}
+.stop.pre{padding-bottom:36px}
+.stop.pre .ring i{font-size:11px;letter-spacing:.02em}
+.st-main{min-width:0}
+.st-h{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:22px}
+.st-t .kj{display:block;font-size:22px;color:var(--muted);line-height:1}
+.st-t h3{font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(54px,7.4vw,92px);line-height:.9;margin:6px 0 10px}
+.when{font-size:19px;font-weight:700}
+.where{color:var(--muted)}
+.fig{display:flex;gap:0;background:var(--card);border:1px solid var(--rule)}
+.fig>div{padding:12px 20px;border-left:1px solid var(--rule);min-width:128px}
+.fig>div:first-child{border-left:0}
+.fig dt{font-size:13px;color:var(--muted);font-weight:600}
+.fig dd{font-size:21px;font-weight:700;line-height:1.2}
+.e small{margin-left:8px}
+.fig dd small{display:block;margin-left:0}
+.days>li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:20px 0;border-top:1px solid var(--rule)}
+.dd b{display:block;font-stretch:70%;font-variation-settings:"wdth" 70;font-weight:900;font-size:46px;line-height:.9}
+.dd span{font-size:14px;color:var(--muted);font-weight:600}
+.dc h4{font-size:23px;font-weight:700;line-height:1.2}
+.dc p{color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:14.5px;font-weight:500;padding:4px 11px;border:1px solid var(--rule);background:var(--card)}
+.chip b{font-weight:800;margin-left:4px}
+.chip.c{background:#E7EEF9;border-color:#C3D4EE}
+.chip.d{background:var(--yellow);border-color:var(--yellow);font-weight:700}
+.opt{margin-top:8px;border-top:1px solid var(--rule);padding-top:16px}
+.opt summary{cursor:pointer;font-weight:700}
+.ryo{margin-top:12px}
+.ryo li{display:grid;grid-template-columns:1.3fr 1.2fr auto;gap:16px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px}
+.ryo span{color:var(--muted)}
+.ryo em{font-style:normal;font-weight:700;text-align:right}
+
+/* coffee, snacks */
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cols4 h3,.cols3 h3{font-size:24px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.cols4 li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.cols4 b{display:block;font-weight:700}
+.cols4 span{font-size:15px;color:var(--muted)}
+.cols3 li{padding:9px 0;border-bottom:1px solid var(--rule);font-weight:500}
+.pimp{margin-top:56px}
+.pimp h3{font-size:24px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.pimp li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.pimp b{font-weight:700}
+.pimp span{color:var(--muted)}
+.notes{padding:84px 0 100px}
+.notes summary{cursor:pointer;font-weight:700;font-size:18px}
+.notes p{margin:14px 0}
+.src{columns:2;column-gap:40px;margin-top:10px;font-size:15px}
+.src li{margin-bottom:6px;break-inside:avoid}
+
+@media (max-width:900px){
+ .wrap{padding:0 20px}
+ .bar .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+ .bar-r{width:100%;justify-content:space-between;gap:10px}
+ .tot span{display:none}
+ .tot b{font-size:20px}
+ .seg button{padding:9px 8px;font-size:12.5px}
+ .tot b small{margin-left:5px;font-size:12px}
+ .hero{padding-top:36px}
+ h1{margin:20px 0 40px -.04em}
+ .line{flex-direction:column;padding-bottom:44px}
+ .line li,.line li:last-child{flex:none;padding:0 0 0 70px;min-height:96px}
+ .line li:last-child{min-height:0}
+ .line li::after{left:19px;top:48px;right:auto;width:10px;height:calc(100% - 48px)}
+ .line li:last-child::after{display:none}
+ .line .ring{position:absolute;left:0;top:0}
+ .line .kj{margin-top:0}
+ .s{padding-top:64px}
+ .cost{grid-template-columns:1fr;gap:36px}
+ .book li{grid-template-columns:1fr auto;gap:6px 12px}
+ .bw{grid-column:1/-1}
+ .know{grid-template-columns:1fr 1fr;gap:24px}
+ .stop{grid-template-columns:56px 1fr}
+ .st-t h3{font-size:clamp(40px,11vw,60px);overflow-wrap:anywhere}
+ h2{font-size:clamp(52px,14vw,80px)}
+ .stop::before{left:19px}
+ .st-h{flex-direction:column;align-items:flex-start;gap:18px}
+ .fig{width:100%}
+ .fig>div{flex:1;min-width:0;padding:10px 12px}
+ .fig dd{font-size:17px}
+ .days>li{grid-template-columns:64px 1fr}
+ .dd b{font-size:38px}
+ .cols4{grid-template-columns:1fr 1fr}
+ .cols3{grid-template-columns:1fr}
+ .pimp li{grid-template-columns:1fr;gap:2px}
+ .ryo li{grid-template-columns:1fr auto}
+ .ryo span{grid-column:1;grid-row:2}
+ .src{columns:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="mark" href="#top">日本 2027</a>
+ <div class="bar-r"><div class="tot"><span>For two</span><b class="e" data-k="sum:total"></b></div><div class="seg" role="group" aria-label="Spending level"><button type="button" data-t="0">Lean</button><button type="button" data-t="1">Comfortable</button><button type="button" data-t="2">Treat</button></div></div>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+ <p class="dates">Hamburg to Narita<br>12 Apr to 5 May 2027</p>
+ <h1>Japan</h1>
+ <ol class="line" aria-label="Route"><li style="--c:#0072BC"><span class="ring"><i>1</i></span><span class="kj">河口湖</span><b>Kawaguchiko</b><span class="dt">13 to 16 Apr</span><span class="nt">3 nights</span></li><li style="--c:#F08300"><span class="ring"><i>2</i></span><span class="kj">金沢</span><b>Kanazawa</b><span class="dt">16 to 19 Apr</span><span class="nt">3 nights</span></li><li style="--c:#E60012"><span class="ring"><i>3</i></span><span class="kj">京都</span><b>Kyoto and Uji</b><span class="dt">19 to 25 Apr</span><span class="nt">6 nights</span></li><li style="--c:#00A5A0"><span class="ring"><i>4</i></span><span class="kj">直島</span><b>Naoshima</b><span class="dt">25 to 27 Apr</span><span class="nt">2 nights</span></li><li style="--c:#7B3FA0"><span class="ring"><i>5</i></span><span class="kj">倉敷</span><b>Kurashiki</b><span class="dt">27 to 28 Apr</span><span class="nt">1 night</span></li><li style="--c:#00A040"><span class="ring"><i>6</i></span><span class="kj">東京</span><b>Tokyo</b><span class="dt">28 Apr to 4 May</span><span class="nt">6 nights</span></li><li style="--c:#8C5A2B"><span class="ring"><i>7</i></span><span class="kj">成田</span><b>Narita</b><span class="dt">4 to 5 May</span><span class="nt">1 night</span></li></ol>
+</div><div class="paving" aria-hidden="true"></div></section>
+
+<section class="s" id="cost"><div class="wrap">
+ <h2>What it costs</h2>
+ <div class="cost">
+  <div class="big">
+   <span class="lbl">For two, flights included</span>
+   <b class="num" data-k="sum:total"></b>
+   <span class="eur" data-k="eur:total"></span>
+   <span class="pp" data-k="pp"></span>
+   <div class="seg" role="group" aria-label="Spending level"><button type="button" data-t="0">Lean</button><button type="button" data-t="1">Comfortable</button><button type="button" data-t="2">Treat</button></div>
+  </div>
+  <ul class="bars">
+   <li style="--c:#0A1F3D"><div class="r"><span>Flights, booked</span><b class="e" data-k="sum:flights"></b></div><span class="track"><u data-bar="sum:flights"></u></span></li>
+   <li style="--c:#0072BC"><div class="r"><span>Stays</span><b class="e" data-k="sum:stay"></b></div><span class="track"><u data-bar="sum:stay"></u></span></li>
+   <li style="--c:#E60012"><div class="r"><span>Trains, buses and ferries</span><b class="e" data-k="sum:trains"></b></div><span class="track"><u data-bar="sum:trains"></u></span></li>
+   <li style="--c:#F08300"><div class="r"><span>Tickets and experiences</span><b class="e" data-k="sum:tickets"></b></div><span class="track"><u data-bar="sum:tickets"></u></span></li>
+   <li style="--c:#00A040"><div class="r"><span>Food and coffee</span><b class="e" data-k="sum:food"></b></div><span class="track"><u data-bar="sum:food"></u></span></li>
+   <li style="--c:#7B3FA0"><div class="r"><span>Shopping and extras</span><b class="e" data-k="sum:extras"></b></div><span class="track"><u data-bar="sum:extras"></u></span></li>
+  </ul>
+ </div>
+ <p class="fine">Flights are the €2,159.02 you paid. Tickets and trains come from fare sites and shop listings. Stays, food and extras are my estimates for spring 2027. Exchange rate: €1 = ¥<input id="rate" type="number" min="100" max="300" value="180" aria-label="Yen per euro"></p>
+</div></section>
+
+<section class="s" id="book"><div class="wrap">
+ <h2>Book by</h2>
+ <ul class="book"><li><span class="bw">Today</span><span class="bt">Stays: Tokyo, Naoshima and the Fuji ryokan first</span><span class="m e" data-k="sum:stay"></span></li><li><span class="bw">1 to 31 Jan</span><span class="bt">Nintendo Museum lottery, April dates</span><span class="m e" data-y="6600"></span></li><li><span class="bw">12 Mar</span><span class="bt">Chichu and Teshima tickets</span><span class="m e" data-y="8600"></span></li><li><span class="bw">Mid Mar</span><span class="bt">Shinkansen seats, one month ahead</span><span class="m e" data-k="sum:long"></span></li><li><span class="bw">29 Mar</span><span class="bt">Koffee Mameya Kakeru, Kiyosumi</span><span class="free">Free</span></li><li><span class="bw">7 to 14 Apr</span><span class="bt">Capybara café slots</span><span class="m e" data-y="4000"></span></li><li><span class="bw">10 Apr</span><span class="bt">Ghibli Museum, May tickets</span><span class="m e" data-y="2000"></span></li></ul>
+ <ul class="know"><li><b>Golden Week</b><span>29 Apr to 5 May. You spend it in Tokyo.</span></li><li><b>Izu capybara bath</b><span>Ends 4 Apr, before you land. Tokyo cafés instead.</span></li><li><b>Nintendo lottery</b><span>January. Make Nintendo Accounts today.</span></li><li><b>Customs</b><span>No meat or fresh fruit, plane leftovers included.</span></li></ul>
+</div></section>
+
+<section class="s" id="route"><div class="wrap">
+ <h2>Day by day</h2>
+ <section class="stop pre" style="--c:#8A94A3"><div class="ring"><i>HAM</i></div><div class="st-main"><ol class="days"><li class="day"><div class="dd"><b>12</b><span>Mon Apr</span></div><div class="dc"><h4>Fly Hamburg to Narita</h4><p>LH3 and LH710, lands 13 Apr at 09:30</p><ul class="chips"><li class="chip">Flights booked</li></ul></div></li></ol></div></section>
+ <section class="stop" id="s-fuji" style="--c:#0072BC">
+<div class="ring"><i>1</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">河口湖</span><h3>Kawaguchiko</h3>
+<p class="when">13 to 16 Apr, 3 nights</p><p class="where">Mount Fuji. Ryokan with a private bath</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:fuji"></dd><small><span data-k="nightly:fuji"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="11000"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="3000"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>13</b><span>Tue Apr</span></div><div class="dc"><h4>To Mount Fuji</h4><p>Narita to Kawaguchiko, then a private bath</p><ul class="chips"><li class="chip c">Private bath <b class="m" data-y="3300"></b></li></ul></div></li><li class="day"><div class="dd"><b>14</b><span>Wed Apr</span></div><div class="dc"><h4>Fuji and cherry blossoms</h4><p>Chureito at dawn, lake shore, hōtō noodles</p><ul class="chips"><li class="chip">Trending: Fuji lake reflection</li></ul></div></li><li class="day"><div class="dd"><b>15</b><span>Thu Apr</span></div><div class="dc"><h4>Onsen day</h4><p>Oshino Hakkai, then three private baths</p><ul class="chips"><li class="chip c">3 private baths <b class="m" data-y="9900"></b></li><li class="chip">Tattoo-friendly</li></ul></div></li></ol><details class="opt"><summary>Ryokan options with a private bath</summary><ul class="ryo"><li><b>Kasuitei Ooya</b><span>Rental bath, 50 min</span><em class="m" data-y="35000"></em></li><li><b>Fuji Lake Hotel</b><span>Rental bath, 2 types</span><em class="m" data-y="45000"></em></li><li><b>Wakakusa no Yado Maruei</b><span>Rental bath, 30 min</span><em class="m" data-y="51000"></em></li><li><b>La Vista Kawaguchiko</b><span>4 rental baths</span><em class="m" data-y="54000"></em></li><li><b>Kaze no Terrace KUKUNA</b><span>Rental bath, 50 min</span><em class="m" data-y="64000"></em></li><li><b>Konansou</b><span>3 rental baths</span><em class="m" data-y="67000"></em></li><li><b>Onsenji Yumedono</b><span>Open-air bath in every room</span><em class="m" data-y="67000"></em></li><li><b>Bessho Sasa</b><span>Open-air bath on every balcony</span><em class="m" data-y="114000"></em></li></ul><p class="fine">Per night for two, from a mid-2026 listing. Private baths only, for tattoos.</p></details></div></section><section class="stop" id="s-kanazawa" style="--c:#F08300">
+<div class="ring"><i>2</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">金沢</span><h3>Kanazawa</h3>
+<p class="when">16 to 19 Apr, 3 nights</p><p class="where">Hotel near Omicho market</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:kanazawa"></dd><small><span data-k="nightly:kanazawa"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="35000"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="2000"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>16</b><span>Fri Apr</span></div><div class="dc"><h4>To Kanazawa</h4><p>Bus to Shinjuku, then the Hokuriku shinkansen</p><ul class="chips"><li class="chip d">Reserve seats mid Mar</li></ul></div></li><li class="day"><div class="dd"><b>17</b><span>Sat Apr</span></div><div class="dc"><h4>Gold leaf and gardens</h4><p>Omicho market, Kenroku-en, Higashi Chaya</p><ul class="chips"><li class="chip c">Kenroku-en <b class="m" data-y="640"></b></li><li class="chip">Coffee: Townsfolk</li></ul></div></li><li class="day"><div class="dd"><b>18</b><span>Sun Apr</span></div><div class="dc"><h4>Design day</h4><p>Museums, samurai quarter, Kazuemachi</p><ul class="chips"><li class="chip">Coffee: Cubby Hole</li></ul></div></li></ol></div></section><section class="stop" id="s-kyoto" style="--c:#E60012">
+<div class="ring"><i>3</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">京都</span><h3>Kyoto and Uji</h3>
+<p class="when">19 to 25 Apr, 6 nights</p><p class="where">Karasuma-Oike or Kawaramachi</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:kyoto"></dd><small><span data-k="nightly:kyoto"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="20000"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="16000"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>19</b><span>Mon Apr</span></div><div class="dc"><h4>To Kyoto</h4><p>Change at Tsuruga, about 3 hours</p><ul class="chips"><li class="chip">Coffee: Weekenders</li></ul></div></li><li class="day"><div class="dd"><b>20</b><span>Tue Apr</span></div><div class="dc"><h4>Fushimi Inari at sunrise</h4><p>On the mountain before 7:00</p><ul class="chips"><li class="chip">Coffee: Kurasu</li></ul></div></li><li class="day"><div class="dd"><b>21</b><span>Wed Apr</span></div><div class="dc"><h4>Nintendo Museum and Uji matcha</h4><p>The lottery sets the date</p><ul class="chips"><li class="chip c">Nintendo Museum <b class="m" data-y="6600"></b></li><li class="chip c">Taihoan tea <b class="m" data-y="4800"></b></li><li class="chip d">Lottery in January</li></ul></div></li><li class="day"><div class="dd"><b>22</b><span>Thu Apr</span></div><div class="dc"><h4>Kimono and tea ceremony</h4><p>Rent in Gion, tea in Higashiyama</p><ul class="chips"><li class="chip c">Kimono rental <b class="m" data-y="11000"></b></li><li class="chip c">Tea ceremony <b class="m" data-y="15400"></b></li></ul></div></li><li class="day"><div class="dd"><b>23</b><span>Fri Apr</span></div><div class="dc"><h4>Nara and Osaka coffee</h4><p>Deer in Nara, then ULT and Mel</p><ul class="chips"><li class="chip">Trending: bowing deer</li><li class="chip">Coffee: ULT, Mel</li></ul></div></li><li class="day"><div class="dd"><b>24</b><span>Sat Apr</span></div><div class="dc"><h4>Arashiyama early</h4><p>Bamboo at 7:00, slow afternoon</p><ul class="chips"><li class="chip">Coffee: % Arabica</li></ul></div></li></ol></div></section><section class="stop" id="s-naoshima" style="--c:#00A5A0">
+<div class="ring"><i>4</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">直島</span><h3>Naoshima</h3>
+<p class="when">25 to 27 Apr, 2 nights</p><p class="where">Few rooms. Book first</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:naoshima"></dd><small><span data-k="nightly:naoshima"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="17600"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="5000"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>25</b><span>Sun Apr</span></div><div class="dc"><h4>To Naoshima</h4><p>Shinkansen to Okayama, train, ferry</p><ul class="chips"><li class="chip d">Art tickets open 12 Mar</li></ul></div></li><li class="day"><div class="dd"><b>26</b><span>Mon Apr</span></div><div class="dc"><h4>Teshima</h4><p>Art museum, evening bath</p><ul class="chips"><li class="chip c">Teshima Art Museum <b class="m" data-y="3600"></b></li><li class="chip c">Bath <b class="m" data-y="1400"></b></li></ul></div></li></ol></div></section><section class="stop" id="s-kurashiki" style="--c:#7B3FA0">
+<div class="ring"><i>5</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">倉敷</span><h3>Kurashiki</h3>
+<p class="when">27 to 28 Apr, 1 night</p><p class="where">Bikan quarter</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:kurashiki"></dd><small><span data-k="nightly:kurashiki"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="2600"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="0"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>27</b><span>Tue Apr</span></div><div class="dc"><h4>Chichu, then Kurashiki</h4><p>9:00 slot, then canals and denim</p><ul class="chips"><li class="chip c">Chichu Art Museum <b class="m" data-y="5000"></b></li></ul></div></li></ol></div></section><section class="stop" id="s-tokyo" style="--c:#00A040">
+<div class="ring"><i>6</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">東京</span><h3>Tokyo</h3>
+<p class="when">28 Apr to 4 May, 6 nights</p><p class="where">Kuramae or Asakusa. Golden Week prices</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:tokyo"></dd><small><span data-k="nightly:tokyo"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="36200"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="12000"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>28</b><span>Wed Apr</span></div><div class="dc"><h4>To Tokyo</h4><p>Morning train, ahead of Golden Week</p><ul class="chips"><li class="chip d">Reserve seats mid Mar</li></ul></div></li><li class="day"><div class="dd"><b>29</b><span>Thu Apr</span></div><div class="dc"><h4>Kiyosumi coffee crawl</h4><p>Koffee Mameya Kakeru and friends</p><ul class="chips"><li class="chip d">Book Kakeru 29 Mar</li><li class="chip d">Golden Week starts</li></ul></div></li><li class="day"><div class="dd"><b>30</b><span>Fri Apr</span></div><div class="dc"><h4>Capybara cafés</h4><p>Oshiage, then Asakusa</p><ul class="chips"><li class="chip c">Capybara café <b class="m" data-y="4000"></b></li><li class="chip">Trending: souffle pancakes</li></ul></div></li><li class="day"><div class="dd"><b>1</b><span>Sat May</span></div><div class="dc"><h4>Shimokitazawa</h4><p>Vintage, popovers, Fuglen</p><ul class="chips"><li class="chip">Trending: popovers</li></ul></div></li><li class="day"><div class="dd"><b>2</b><span>Sun May</span></div><div class="dc"><h4>Flex day</h4><p>Ghibli, teamLab or Kawagoe</p><ul class="chips"><li class="chip c">Ghibli Museum <b class="m" data-y="2000"></b></li><li class="chip d">Tickets 10 Apr</li></ul></div></li><li class="day"><div class="dd"><b>3</b><span>Mon May</span></div><div class="dc"><h4>Merch day</h4><p>Nakano Broadway, Nintendo TOKYO</p><ul class="chips"><li class="chip">Trending: matcha kakigori</li></ul></div></li></ol></div></section><section class="stop" id="s-narita" style="--c:#8C5A2B">
+<div class="ring"><i>7</i></div>
+<div class="st-main">
+<header class="st-h"><div class="st-t"><span class="kj">成田</span><h3>Narita</h3>
+<p class="when">4 to 5 May, 1 night</p><p class="where">Near Naritasan temple</p></div>
+<dl class="fig"><div><dt>Stay</dt><dd class="e" data-k="stay:narita"></dd><small><span data-k="nightly:narita"></span> a night</small></div>
+<div><dt>Trains in</dt><dd class="m e" data-y="2600"></dd></div>
+<div><dt>Around</dt><dd class="m e" data-y="0"></dd></div></dl></header>
+<ol class="days"><li class="day"><div class="dd"><b>4</b><span>Tue May</span></div><div class="dc"><h4>To Narita</h4><p>Temple, eel, early night</p></div></li><li class="day"><div class="dd"><b>5</b><span>Wed May</span></div><div class="dc"><h4>Fly home</h4><p>LH711 at 11:20. Be at the airport by 8:30</p><ul class="chips"><li class="chip">Flights booked</li><li class="chip d">Tax refund before check-in</li></ul></div></li></ol></div></section>
+</div></section>
+
+<section class="s" id="coffee"><div class="wrap">
+ <h2>Coffee</h2>
+ <div class="cols4"><div><h3>Tokyo</h3><ul><li><b>Koffee Mameya Kakeru</b><span>World top 30</span></li><li><b>Glitch</b><span>Light roasts</span></li><li><b>Leaves</b><span>Ryogoku</span></li><li><b>Fuglen</b><span>Yoyogi</span></li><li><b>Onibus</b><span>Nakameguro</span></li><li><b>Café Bach</b><span>Nel drip</span></li></ul></div><div><h3>Kyoto</h3><ul><li><b>Weekenders</b><span>Tominokoji</span></li><li><b>Kurasu</b><span>Roaster</span></li><li><b>% Arabica</b><span>Arashiyama</span></li><li><b>Café Seberg</b><span>Relaxed</span></li></ul></div><div><h3>Osaka</h3><ul><li><b>ULT Coffee Roasters</b><span>World top 30</span></li><li><b>Mel Coffee Roasters</b><span>Asia top 100</span></li></ul></div><div><h3>Kanazawa</h3><ul><li><b>Townsfolk</b><span>Omicho</span></li><li><b>Cubby Hole</b><span>Matcha too</span></li><li><b>Shigure-tei</b><span>Tea villa</span></li></ul></div></div>
+</div></section>
+
+<section class="s" id="snacks"><div class="wrap">
+ <h2>Snacks</h2>
+ <div class="cols3">
+  <div><h3>On the plane</h3><ul><li>Cup noodles, no meat on the label</li><li>Roasted nuts</li><li>Dark chocolate</li><li>Gummy bears</li><li>Pretzel sticks</li><li>Ginger candy</li><li>Electrolyte tabs</li></ul></div>
+  <div><h3>Not allowed in</h3><ul><li>Sausage, ham, jerky</li><li>Fresh fruit and veg</li><li>Plane-meal leftovers</li><li>Cup noodles with meat on the label</li></ul></div>
+  <div><h3>At the konbini</h3><ul><li>Onigiri</li><li>Tamago sando</li><li>Seasonal Kit Kats</li><li>Uchi Café desserts</li><li>Hojicha sweets</li></ul></div>
+ </div>
+ <div class="pimp"><h3>Pimp the cup noodles</h3><ul><li><b>Bring</b><span>Furikake, nori strips, sesame seeds, crispy fried onions, chili flakes. Dry, in one zip bag.</span></li><li><b>Ask</b><span>Hot water once the meal service is done. The crew can say no.</span></li><li><b>Wait</b><span>Fill to the line, weigh the lid down with the tray fork, give it 3 minutes.</span></li><li><b>Stir in</b><span>A butter pat from your meal tray, on shoyu or miso flavors.</span></li><li><b>Thicker broth</b><span>Fill a little under the line.</span></li><li><b>Finish it</b><span>Before landing. Unopened cups need no meat on the label either.</span></li></ul></div>
+</div></section>
+
+<section class="notes"><div class="wrap">
+ <details><summary>Notes and sources</summary>
+  <p class="fine">Nothing is booked. Check prices and sale dates on the official pages before paying. Naoshima closing days follow the usual pattern and need a check.</p>
+  <ul class="src"><li><a href="https://museum-tickets.nintendo.com/en/calendar" target="_blank" rel="noopener">Nintendo Museum ticket calendar</a></li><li><a href="https://benesse-artsite.jp/en/news/20240725-2945.html" target="_blank" rel="noopener">Benesse ticket prices, Chichu and Teshima</a></li><li><a href="https://www.kyototourism.org/en/activities/1076" target="_blank" rel="noopener">Taihoan, Uji (Kyoto Tourism)</a></li><li><a href="https://en.activityjapan.com/publish/plan/30619" target="_blank" rel="noopener">Kimono rental, Gion (Activity Japan)</a></li><li><a href="https://mai-ko.com/tour/kimono-tea-ceremony-gion-kiyomizu-at-the-registered-cultural-property/?locale=en" target="_blank" rel="noopener">Kimono tea ceremony (Maikoya)</a></li><li><a href="https://ekitan.com/en/article/okayama-to-tokyo-shinkansen" target="_blank" rel="noopener">Okayama to Tokyo fares (Ekitan)</a></li><li><a href="https://ekitan.com/en/article/kyoto-to-okayama-shinkansen" target="_blank" rel="noopener">Kyoto to Okayama fares (Ekitan)</a></li><li><a href="https://shinkansen-ticket.com/collections/from-omiya/products/trainpackage-kanazawa-kyoto" target="_blank" rel="noopener">Kanazawa to Kyoto ticket (Shinkansen-Ticket.com)</a></li><li><a href="https://www.sakuramobile.jp/blog/japan-travel-guide/mt-fuji-ryokan-with-private-onsen/" target="_blank" rel="noopener">Mt Fuji ryokan with private onsen (Sakura Mobile)</a></li><li><a href="https://selfguidejapan.com/blog/japan-golden-week-2027" target="_blank" rel="noopener">Golden Week 2027 (SelfGuide Japan)</a></li><li><a href="https://www.haveagood-holiday.com/en/articles/izu-shaboten-zoo-capybara-outdoor-bath-30th-anniversary-2026" target="_blank" rel="noopener">Izu Shaboten capybara bath dates</a></li><li><a href="https://www.tablecheck.com/en/shops/koffee-mameya-kakeru/reserve" target="_blank" rel="noopener">Koffee Mameya Kakeru booking</a></li><li><a href="https://www.maff.go.jp/e/policies/ap_health/animal/240904.html" target="_blank" rel="noopener">Instant noodles and meat (MAFF Animal Quarantine)</a></li><li><a href="https://www.maff.go.jp/pps/j/pqaqinfo_en.html" target="_blank" rel="noopener">Bringing food into Japan (MAFF)</a></li><li><a href="https://www.capybaramap.com/en/region/kanto/type/cafe" target="_blank" rel="noopener">Capybara cafés in Kanto</a></li></ul>
+ </details>
+</div></section>
+
+<script>
+const DATA = {"stops": [{"k": "fuji", "nights": 3, "nightly": [35000, 55000, 67000], "trains": 11000, "local": 3000}, {"k": "kanazawa", "nights": 3, "nightly": [12000, 20000, 32000], "trains": 35000, "local": 2000}, {"k": "kyoto", "nights": 6, "nightly": [20000, 32000, 55000], "trains": 20000, "local": 16000}, {"k": "naoshima", "nights": 2, "nightly": [18000, 30000, 55000], "trains": 17600, "local": 5000}, {"k": "kurashiki", "nights": 1, "nightly": [12000, 18000, 35000], "trains": 2600, "local": 0}, {"k": "tokyo", "nights": 6, "nightly": [24000, 35000, 60000], "trains": 36200, "local": 12000}, {"k": "narita", "nights": 1, "nightly": [9000, 13000, 20000], "trains": 2600, "local": 0}], "tickets": 67640, "flightsEur": 2159.02, "food": [5500, 8000, 12000], "days": 23, "extras": [30000, 60000, 100000]};
+const state = {tier:1, rate:180};
+try{const t=localStorage.getItem('jp-tier'), r=localStorage.getItem('jp-rate'); if(t!==null&&+t>=0&&+t<=2) state.tier=+t; if(r&&+r>=100&&+r<=300) state.rate=+r;}catch(_){}
+const nf = new Intl.NumberFormat('en-US');
+const yen = n => '¥' + nf.format(Math.round(n));
+const eur = n => {const v = n/state.rate; return '€' + nf.format(v>=1000 ? Math.round(v/10)*10 : Math.round(v));};
+function calc(){
+  const t = state.tier, c = {};
+  let stay = 0, trains = 0;
+  for(const s of DATA.stops){
+    c['stay:'+s.k] = s.nights*s.nightly[t];
+    c['nightly:'+s.k] = s.nightly[t];
+    stay += c['stay:'+s.k]; trains += s.trains + s.local;
+  }
+  c['sum:flights']=DATA.flightsEur*state.rate; c['sum:stay']=stay; c['sum:long']=DATA.stops.reduce((a,x)=>a+x.trains,0); c['sum:trains']=trains; c['sum:tickets']=DATA.tickets;
+  c['sum:food']=DATA.food[t]*2*DATA.days; c['sum:extras']=DATA.extras[t];
+  c['sum:total']=c['sum:flights']+c['sum:stay']+c['sum:trains']+c['sum:tickets']+c['sum:food']+c['sum:extras'];
+  return c;
+}
+function put(el, v){
+  const fl = el.dataset.k==='sum:flights';
+  el.innerHTML = yen(v) + (el.classList.contains('e') ? '<small>' + (fl ? '€2,159' : eur(v)) + '</small>' : '');
+}
+function render(){
+  const c = calc();
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k = el.dataset.k;
+    if(k==='eur:total') el.textContent = 'about ' + eur(c['sum:total']);
+    else if(k==='pp') el.textContent = yen(c['sum:total']/2) + ' each, about ' + eur(c['sum:total']/2);
+    else if(c[k]!==undefined) put(el, c[k]);
+  });
+  document.querySelectorAll('[data-y]').forEach(el=>put(el, +el.dataset.y));
+  document.querySelectorAll('[data-bar]').forEach(el=>{ el.style.width = (c[el.dataset.bar]/c['sum:total']*100).toFixed(1) + '%'; });
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.t===state.tier)));
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  state.tier = +b.dataset.t; try{localStorage.setItem('jp-tier', state.tier);}catch(_){} render();
+}));
+const rate = document.getElementById('rate'); rate.value = state.rate;
+rate.addEventListener('input',()=>{ const v=+rate.value; if(v>=100&&v<=300){ state.rate=v; try{localStorage.setItem('jp-rate',v);}catch(_){} render(); }});
+render();
+</script>
+</body>
+</html>

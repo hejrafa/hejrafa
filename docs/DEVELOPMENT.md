@@ -13,6 +13,7 @@ This file holds the technical notes for the site. The repo README is the GitHub 
 /assets/images/    one folder per subject: about/, curiosities/, hejhub/, akari/, car2go/, ...
                    share-now/ and syntax/ hold both the card images and the case-study images
 /assets/files/     the CV (public URL, do not move)
+/japan/            hidden trip itinerary for Japan 2027 (noindex, not in sitemap or robots), one self-contained page with its own assets/fonts/
 /yellow/           private dashboard (noindex, robots-blocked) with its own assets/ folder
 /yellow/private/   plaintext Yellow content, ignored by git (see "Yellow" below)
 /yellow/assets/data/yellow.enc   the encrypted Yellow content, the only form that is committed
