@@ -249,7 +249,7 @@ h3{font-weight:800}
 .stamps li[aria-checked="true"] .seal{opacity:.9;transform:scale(1) rotate(-12deg);transition:transform .28s cubic-bezier(.5,1.8,.6,1),opacity .1s}
 /* snacks */
 .snk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.snk h3,.pimp h3,.konbini h3{font-size:28px;font-weight:800;margin-bottom:30px}
+.snk h3,.pimp h3,.konbini h3,.shelf h3{font-size:28px;font-weight:800;margin-bottom:30px}
 .pack,.konbini{border-radius:26px;padding:24px}
 .pack{background:#fff}
 .konbini{background:var(--navy);color:#fff}
@@ -348,6 +348,58 @@ h3{font-weight:800}
 .empty-lot .kj{font-size:26px;color:var(--soft)}
 @media (max-width:900px){.clocks b{font-size:34px}.ticker{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.tk-in{animation:none;padding-left:20px}.clocks b .sep{animation:none}}
+
+/* layovers and watchlist */
+.passes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.pass{display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden;
+ -webkit-mask:radial-gradient(circle 14px at 0 172px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 172px,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 14px at 0 172px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 172px,#0000 98%,#000) right/51% 100% no-repeat}
+.stub{background:var(--c);color:#fff;padding:20px 22px;height:172px;display:flex;flex-direction:column;justify-content:space-between}
+.stub small{color:#ffffffc0;font-size:13px}
+.codes{display:flex;align-items:center;gap:12px;margin:0}
+.codes b{font-stretch:70%;font-variation-settings:"wdth" 70;font-weight:900;font-size:46px;line-height:1}
+.codes i{font-style:normal;font-size:22px;animation:hop 3s ease-in-out infinite}
+@keyframes hop{50%{transform:translate(4px,-4px) rotate(-8deg)}}
+.lay{margin:0;font-weight:700;font-size:16px}
+.q{padding:14px 14px 18px;display:grid;gap:6px}
+.q li{position:relative;padding:10px 12px 10px 46px;border-radius:16px;cursor:pointer;transition:background .2s}
+.q li:hover{background:var(--paper)}
+.q li::before{content:"";position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--soft);transition:.2s}
+.q li[aria-checked="true"]::before{background:var(--c);box-shadow:none;transform:scale(1.1)}
+.q li[aria-checked="true"]::after{content:"✓";position:absolute;left:17px;top:12px;color:#fff;font-weight:900;font-size:14px}
+.q li[aria-checked="true"] b{opacity:.5}
+.q b{display:block;font-size:16px}
+.q span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+.q li:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.shelf{margin-top:56px}
+.flight{margin:18px 0 22px;max-width:640px}
+.ftrack{position:relative;height:40px;border-radius:999px;background:#fff;overflow:hidden}
+.ftrack::before{content:"";position:absolute;inset:0;width:calc(var(--p,0)*100%);background:var(--yellow);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fplane{position:absolute;top:50%;left:calc(var(--p,0)*(100% - 40px) + 8px);transform:translateY(-50%);font-size:22px;transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.flight p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.flight p b{color:var(--ink)}
+.tapes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tapes li{cursor:pointer;transform:rotate(var(--r));transition:transform .25s}
+.tapes li:hover{transform:rotate(0) translateY(-4px)}
+.vhs{position:relative;background:var(--c);color:#fff;border-radius:18px;padding:16px 16px 18px;min-height:250px;display:flex;flex-direction:column;gap:6px}
+.vhs .kj{font:700 24px/1.15 "Zen Kaku Gothic New",sans-serif;opacity:.95;padding-right:34px}
+.vhs b{font-size:17px;line-height:1.2}
+.vhs small{color:#ffffffc8;font-size:12.5px}
+.vhs p{margin:0;font-size:13.5px;line-height:1.35;flex:1}
+.vhs a{align-self:flex-start;background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;text-decoration:none}
+.vhs a:hover{background:var(--yellow)}
+.vhs .dl{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff33;font-weight:900;transition:.25s}
+.tapes li[aria-checked="true"] .dl{background:var(--yellow);color:var(--ink);transform:scale(1.15)}
+.tapes li[aria-checked="true"] .dl::before{content:"✓";position:absolute}
+.tapes li[aria-checked="true"] .dl{font-size:0}
+.tapes li[aria-checked="true"] .dl::before{font-size:15px}
+.also{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.also ul{display:contents}
+.also li{background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.also b{margin-right:4px}
+@media (max-width:1100px){.tapes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.passes{grid-template-columns:1fr}.tapes{grid-template-columns:repeat(2,1fr)}.vhs{min-height:230px}}
+@media (prefers-reduced-motion:reduce){.codes i{animation:none}}
 /* ---------- motion and play ---------- */
 .now{display:inline-flex;align-items:center;gap:8px;margin-left:14px;font-size:14px;font-weight:600;color:var(--soft);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .now.on{opacity:1;transform:none}
@@ -652,6 +704,19 @@ h1 .ch{display:inline-block}
  <div class="collect"><div class="col"><span class="kj">御朱印</span><div><b>Goshuin</b><p>Temples and shrines write and stamp a seal into your book. Buy the book at Kyukyodo and start at Fushimi Inari. Usually a few hundred yen each.</p></div></div><div class="col"><span class="kj">駅スタンプ</span><div><b>Eki stamps</b><p>Every JR station has its own rubber stamp near the gates. Free. Bring a notebook and grab one each travel day.</p></div></div></div>
 </div></section>
 
+<section class="s" id="transit"><div class="wrap">
+ <h2>Layovers and the long flight</h2>
+ <p class="lead">Three waits, a few small quests each. Tap one when it's done. <b data-lyp></b></p>
+ <div class="passes"><article class="pass" style="--c:#0A1F3D"><div class="stub"><small>12 Apr</small><p class="codes"><b>FRA</b><i aria-hidden="true">✈</i><b>NRT</b></p><p class="lay">About 3½ h in Frankfurt</p><small>Terminal 1, Z gates</small></div><ul class="q"><li tabindex="0" role="checkbox" aria-checked="false"><b>Passport control first</b><span>Z gates are outside Schengen. Clear the queue, then relax</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Last pretzel and Apfelschorle</b><span>Bakeries all over Terminal 1</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Free airport cinema</b><span>Movie World lounges in Terminal 1, after security</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Nap cabin if you&#x27;re wrecked</b><span>Napcabs at A56 to A58, right under Z</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Switch your watch to Tokyo</b><span>And sleep on Tokyo&#x27;s night, not Hamburg&#x27;s</span></li></ul></article><article class="pass" style="--c:#E60012"><div class="stub"><small>5 May</small><p class="codes"><b>NRT</b><i aria-hidden="true">✈</i><b>FRA</b></p><p class="lay">About 3 h before Narita security</p><small>Terminal 1, at the airport by 8:00</small></div><ul class="q"><li tabindex="0" role="checkbox" aria-checked="false"><b>Tax-free receipts ready</b><span>Customs can ask to see the goods, so keep them in the hand luggage</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Burn the coins on 5F</b><span>Gacha machines in the Central Building</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Planespotting deck</b><span>Also 5F, at the end of the Central Building</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Mail the heavy stuff</b><span>Post office on 4F, opens 8:30</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Last onigiri</b><span>One for the gate, one for the plane</span></li></ul></article><article class="pass" style="--c:#00A040"><div class="stub"><small>5 May</small><p class="codes"><b>FRA</b><i aria-hidden="true">✈</i><b>HAM</b></p><p class="lay">About 3 h in Frankfurt</p><small>Back into Schengen</small></div><ul class="q"><li tabindex="0" role="checkbox" aria-checked="false"><b>Passport queue first</b><span>Entering Schengen takes the longest. Do it before anything else</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>German bread, finally</b><span>You&#x27;ll want it. Trust us</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Walk the legs</b><span>Terminal 1 is long. Use it</span></li><li tabindex="0" role="checkbox" aria-checked="false"><b>Stay awake until Hamburg</b><span>Home at 22:35, sleep there</span></li></ul></article></div>
+ <div class="shelf">
+  <h3>Download before you fly</h3>
+  <p class="lead">Tap a tape once it's on the iPad. Download at home on wifi. Don't count on plane wifi for streaming.</p>
+  <div class="flight" aria-live="polite"><div class="ftrack"><span class="fplane" aria-hidden="true">✈</span></div><p><b data-wtp>0 min</b> downloaded. Frankfurt to Narita is about 13 hours.</p></div>
+  <ul class="tapes"><li style="--c:#00A040;--r:-2deg" data-min="124"><div class="vhs"><span class="kj">東京</span><b>Perfect Days</b><small>Film, 2 h 4 min</small><p>A Tokyo toilet cleaner, cassettes and trees. The calmest way into the city</p><a href="https://www.justwatch.com/de/Suche?q=Perfect%20Days" target="_blank" rel="noopener">Where to stream</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#00A040;--r:1.5deg" data-min="250"><div class="vhs"><span class="kj">深夜食堂</span><b>Midnight Diner: Tokyo Stories</b><small>Series, 10 × 25 min, 4 h 10 min</small><p>Late-night food stories from one tiny Shinjuku counter</p><a href="https://www.justwatch.com/de/Suche?q=Midnight%20Diner%3A%20Tokyo%20Stories" target="_blank" rel="noopener">Netflix</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#F08300;--r:-1deg" data-min="300"><div class="vhs"><span class="kj">甘味</span><b>Kantaro: The Sweet Tooth Salaryman</b><small>Series, 12 × 25 min, 5 h</small><p>A salaryman skips work for desserts. Kakigori research</p><a href="https://www.justwatch.com/de/Suche?q=Kantaro%3A%20The%20Sweet%20Tooth%20Salaryman" target="_blank" rel="noopener">Netflix</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#E60012;--r:2deg" data-min="405"><div class="vhs"><span class="kj">舞妓</span><b>Makanai: Cooking for the Maiko House</b><small>Series, 9 × 45 min, 6 h 45 min</small><p>Home cooking in a Gion maiko house. Kyoto prep</p><a href="https://www.justwatch.com/de/Suche?q=Makanai%3A%20Cooking%20for%20the%20Maiko%20House" target="_blank" rel="noopener">Netflix</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#E60012;--r:-1.5deg" data-min="111"><div class="vhs"><span class="kj">耳をすませば</span><b>Whisper of the Heart</b><small>Ghibli film, 1 h 51 min</small><p>Its antique shop is rebuilt at Ghibli Park</p><a href="https://www.justwatch.com/de/Suche?q=Whisper%20of%20the%20Heart" target="_blank" rel="noopener">Netflix</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#0068B7;--r:1deg" data-min="106"><div class="vhs"><span class="kj">君の名は。</span><b>Your Name.</b><small>Anime film, 1 h 46 min</small><p>Tokyo stairs and trains you&#x27;ll walk past</p><a href="https://www.justwatch.com/de/Suche?q=Your%20Name." target="_blank" rel="noopener">Where to stream</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#009B9F;--r:-2deg" data-min="122"><div class="vhs"><span class="kj">すずめ</span><b>Suzume</b><small>Anime film, 2 h 2 min</small><p>A road trip across Japan by ferry, car and train</p><a href="https://www.justwatch.com/de/Suche?q=Suzume" target="_blank" rel="noopener">Where to stream</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#009B9F;--r:1.5deg" data-min="78"><div class="vhs"><span class="kj">草間</span><b>Kusama: Infinity</b><small>Documentary, 1 h 18 min</small><p>The pumpkin lady, before you meet her pumpkins on Naoshima</p><a href="https://www.justwatch.com/de/Suche?q=Kusama%3A%20Infinity" target="_blank" rel="noopener">Where to stream</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#8A94A3;--r:-1deg" data-min="600"><div class="vhs"><span class="kj">ダンジョン飯</span><b>Dungeon Meshi</b><small>Anime series, 24 × 25 min, 10 h</small><p>Cooking monsters. Pairs well with cup noodles</p><a href="https://www.justwatch.com/de/Suche?q=Dungeon%20Meshi" target="_blank" rel="noopener">Netflix</a><span class="dl" aria-hidden="true">↓</span></div></li><li style="--c:#0A1F3D;--r:2deg" data-min="155"><div class="vhs"><span class="kj">鬼滅</span><b>Demon Slayer: Infinity Castle</b><small>Anime film, 2 h 35 min</small><p>The big one. Check where it streams by April</p><a href="https://www.justwatch.com/de/Suche?q=Demon%20Slayer%3A%20Infinity%20Castle" target="_blank" rel="noopener">Where to stream</a><span class="dl" aria-hidden="true">↓</span></div></li></ul>
+  <div class="also"><b>Also download</b><ul><li>Google Maps offline area for Tokyo and Kyoto</li><li>Google Translate, Japanese offline pack</li><li>Suica in Apple Wallet</li><li>The Shinkansen and Sunrise Seto tickets as PDFs</li></ul></div>
+ </div>
+</div></section>
+
 <section class="s" id="snacks"><div class="wrap">
  <h2>Snacks</h2>
  <div class="snk">
@@ -905,9 +970,17 @@ function tickList(sel, key, attr, progSel, label){
 tickList('.stamps li','jp-coffee','aria-checked','[data-cfp]',(n,t)=>n===t?`All ${t} cups. Legend.`:`${n} of ${t} cups.`);
 tickList('.pk','jp-pack','aria-pressed','[data-pkp]',(n,t)=>n===t?'All packed.':`${n} of ${t} packed.`);
 document.querySelectorAll('.konbini li').forEach(li=>{ li.setAttribute('role','checkbox'); li.tabIndex=0; });
-document.querySelectorAll('.pstamps li').forEach(li=>{ li.setAttribute('role','checkbox'); li.tabIndex=0; });
-tickList('.pstamps li','jp-paper','aria-checked','[data-ppp]',(n,t)=>n===t?'Full book.':`${n} of ${t} visited.`);
+document.querySelectorAll('.pstamps li:not(.empty-lot)').forEach(li=>{ li.setAttribute('role','checkbox'); li.tabIndex=0; });
+tickList('.pstamps li:not(.empty-lot)','jp-paper','aria-checked','[data-ppp]',(n,t)=>n===t?'Full book.':`${n} of ${t} visited.`);
 tickList('.konbini li','jp-konbini','aria-checked','[data-kbp]',(n,t)=>n===t?'Konbini master.':`${n} of ${t} tried.`);
+
+tickList('.q li','jp-layover','aria-checked','[data-lyp]',(n,t)=>n===t?'Every quest done.':`${n} of ${t} done.`);
+document.querySelectorAll('.tapes li').forEach(li=>{ li.setAttribute('role','checkbox'); li.tabIndex=0; li.querySelector('a').addEventListener('click',ev=>ev.stopPropagation()); });
+tickList('.tapes li','jp-watch','aria-checked','[data-wtp]',()=>{
+  const m=[...document.querySelectorAll('.tapes li')].filter(li=>li.getAttribute('aria-checked')==='true').reduce((a,li)=>a+ +li.dataset.min,0);
+  document.querySelector('.ftrack').style.setProperty('--p',Math.min(1,m/780));
+  const h=Math.floor(m/60), mm=m%60; return h?`${h} h ${mm} min`:`${mm} min`;
+});
 /* noodle lab toppings */
 document.querySelectorAll('.tp-b').forEach(b=>b.addEventListener('click',()=>{
   const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on));
