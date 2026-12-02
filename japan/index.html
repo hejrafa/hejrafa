@@ -85,10 +85,10 @@ h3{font-weight:800}
 .bt{font-size:19px;font-weight:600}
 .book .m{font-weight:700;font-size:19px;text-align:right}
 .free{color:var(--muted);font-weight:600}
-.know{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.know{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;margin-top:56px}
 .know li{border-top:6px solid var(--ink);padding-top:12px}
-.know b{display:block;font-size:20px;font-weight:800;margin-bottom:4px}
-.know span{color:var(--muted);font-size:16px}
+.know b{display:block;font-size:24px;font-weight:800;margin-bottom:6px}
+.know span{color:var(--ink);font-size:17px;line-height:1.55;display:block;max-width:52ch}
 
 /* route */
 .stop{position:relative;display:grid;grid-template-columns:72px 1fr;padding-bottom:56px}
@@ -129,7 +129,7 @@ h3{font-weight:800}
 
 /* coffee, snacks */
 .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cols3{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px}
 .cols4 h3,.cols3 h3{font-size:24px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
 .cols4 li{padding:10px 0;border-bottom:1px solid var(--rule)}
 .cols4 b{display:block;font-weight:700}
@@ -167,7 +167,7 @@ h3{font-weight:800}
  .cost{grid-template-columns:1fr;gap:36px}
  .book li{grid-template-columns:1fr auto;gap:6px 12px}
  .bw{grid-column:1/-1}
- .know{grid-template-columns:1fr 1fr;gap:24px}
+ .know{grid-template-columns:1fr;gap:28px}
  .stop{grid-template-columns:56px 1fr}
  .st-t h3{font-size:clamp(40px,11vw,60px);overflow-wrap:anywhere}
  h2{font-size:clamp(52px,14vw,80px)}
@@ -179,7 +179,7 @@ h3{font-weight:800}
  .days>li{grid-template-columns:64px 1fr}
  .dd b{font-size:38px}
  .cols4{grid-template-columns:1fr 1fr}
- .cols3{grid-template-columns:1fr}
+ .cols3{grid-template-columns:1fr;gap:28px}
  .pimp li{grid-template-columns:1fr;gap:2px}
  .ryo li{grid-template-columns:1fr auto}
  .ryo span{grid-column:1;grid-row:2}
@@ -225,7 +225,7 @@ h3{font-weight:800}
 <section class="s" id="book"><div class="wrap">
  <h2>Book by</h2>
  <ul class="book"><li><span class="bw">Today</span><span class="bt">Stays: Tokyo, Naoshima and the Fuji ryokan first</span><span class="m e" data-k="sum:stay"></span></li><li><span class="bw">1 to 31 Jan</span><span class="bt">Nintendo Museum lottery, April dates</span><span class="m e" data-y="6600"></span></li><li><span class="bw">12 Mar</span><span class="bt">Chichu and Teshima tickets</span><span class="m e" data-y="8600"></span></li><li><span class="bw">Mid Mar</span><span class="bt">Shinkansen seats, one month ahead</span><span class="m e" data-k="sum:long"></span></li><li><span class="bw">29 Mar</span><span class="bt">Koffee Mameya Kakeru, Kiyosumi</span><span class="free">Free</span></li><li><span class="bw">7 to 14 Apr</span><span class="bt">Capybara café slots</span><span class="m e" data-y="4000"></span></li><li><span class="bw">10 Apr</span><span class="bt">Ghibli Museum, May tickets</span><span class="m e" data-y="2000"></span></li></ul>
- <ul class="know"><li><b>Golden Week</b><span>29 Apr to 5 May. You spend it in Tokyo.</span></li><li><b>Izu capybara bath</b><span>Ends 4 Apr, before you land. Tokyo cafés instead.</span></li><li><b>Nintendo lottery</b><span>January. Make Nintendo Accounts today.</span></li><li><b>Customs</b><span>No meat or fresh fruit, plane leftovers included.</span></li></ul>
+ <ul class="know"><li><b>Golden Week</b><span>29 Apr to 5 May is Japan&#x27;s biggest holiday stretch. Trains, hotels and sights are at their busiest and most expensive. The long train rides are done by 28 Apr and you stay put in Tokyo. Book the Tokyo hotel first.</span></li><li><b>Izu capybara bath</b><span>The famous outdoor hot bath for capybaras at Izu Shaboten Zoo only runs in winter, 21 Nov 2026 to 4 Apr 2027. You land on 13 Apr, so you miss it. Capybara cafés in Tokyo on 30 Apr are the plan instead.</span></li><li><b>Nintendo lottery</b><span>Nintendo Museum tickets are drawn by lottery, not first come, first served. Apply from 1 to 31 Jan for April visits. Results come on 1 Feb and you pay by 7 Feb, ¥3,300 each. You each need a Nintendo Account, so make them today. If you lose the draw, 21 Apr is free.</span></li><li><b>Customs</b><span>Japan bans meat and meat products and fresh fruit and vegetables at the border, even small amounts and plane-meal leftovers. That covers sausage, jerky and cup noodles with meat on the label. Eat or bin it before landing, and declare anything you are unsure about.</span></li></ul>
 </div></section>
 
 <section class="s" id="route"><div class="wrap">
@@ -299,7 +299,6 @@ h3{font-weight:800}
  <h2>Snacks</h2>
  <div class="cols3">
   <div><h3>On the plane</h3><ul><li>Cup noodles, no meat on the label</li><li>Roasted nuts</li><li>Dark chocolate</li><li>Gummy bears</li><li>Pretzel sticks</li><li>Ginger candy</li><li>Electrolyte tabs</li></ul></div>
-  <div><h3>Not allowed in</h3><ul><li>Sausage, ham, jerky</li><li>Fresh fruit and veg</li><li>Plane-meal leftovers</li><li>Cup noodles with meat on the label</li></ul></div>
   <div><h3>At the konbini</h3><ul><li>Onigiri</li><li>Tamago sando</li><li>Seasonal Kit Kats</li><li>Uchi Café desserts</li><li>Hojicha sweets</li></ul></div>
  </div>
  <div class="pimp"><h3>Pimp the cup noodles</h3><ul><li><b>Bring</b><span>Furikake, nori strips, sesame seeds, crispy fried onions, chili flakes. Dry, in one zip bag.</span></li><li><b>Ask</b><span>Hot water once the meal service is done. The crew can say no.</span></li><li><b>Wait</b><span>Fill to the line, weigh the lid down with the tray fork, give it 3 minutes.</span></li><li><b>Stir in</b><span>A butter pat from your meal tray, on shoyu or miso flavors.</span></li><li><b>Thicker broth</b><span>Fill a little under the line.</span></li><li><b>Finish it</b><span>Before landing. Unopened cups need no meat on the label either.</span></li></ul></div>
