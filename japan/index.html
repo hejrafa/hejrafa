@@ -862,7 +862,7 @@ html.paged body>section:not(.page){display:none}
 <div class="ticker" aria-label="Next up"><div class="tk-in"></div></div>
 <header class="bar"><div class="wrap">
  <div class="ml"><a class="mark" href="#top">日本 2027</a><span class="now" aria-live="polite"><i></i><span></span></span></div>
- <div class="bar-r"><div class="tot"><span>For two</span><b class="e" data-k="sum:total"></b></div><div class="seg" role="group" aria-label="Spending level"><button type="button" data-t="0">Lean</button><button type="button" data-t="1">Comfortable</button><button type="button" data-t="2">Treat</button></div></div>
+ <div class="bar-r"><div class="tot"><span>For two</span><b class="e" data-k="sum:total"></b></div></div>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -880,7 +880,7 @@ html.paged body>section:not(.page){display:none}
    <b class="num" data-k="sum:total"></b>
    <span class="eur" data-k="eur:total"></span>
    <span class="pp" data-k="pp"></span>
-   <div class="seg" role="group" aria-label="Spending level"><button type="button" data-t="0">Lean</button><button type="button" data-t="1">Comfortable</button><button type="button" data-t="2">Treat</button></div>
+   
   </div>
   <ul class="bars">
    <li style="--c:#0A1F3D" tabindex="0" aria-describedby="tip-flights"><div class="r"><span>Flights, booked<i class="ti" aria-hidden="true">i</i></span><b class="e" data-k="sum:flights"></b></div><span class="track"><u data-bar="sum:flights"></u></span><div class="tip" role="tooltip" id="tip-flights" data-tip="flights"></div></li>
@@ -1034,7 +1034,7 @@ html.paged body>section:not(.page){display:none}
 <script>
 const DATA = {"stops": [{"k": "tokyo1", "nights": 3, "fixed": 0, "nightly": [36800, 36800, 36800], "trains": 2800, "local": 3200}, {"k": "fuji", "nights": 2, "fixed": 0, "nightly": [31000, 31000, 31000], "trains": 8020, "local": 6000}, {"k": "kyoto", "nights": 6, "fixed": 0, "nightly": [24000, 24000, 24000], "trains": 58420, "local": 15800}, {"k": "tokyo", "nights": 8, "fixed": 30000, "nightly": [21000, 21000, 21000], "trains": 35620, "local": 18800}], "meta": {"tokyo1": ["\u6771\u4eac", "Tokyo", "#00A040"], "fuji": ["\u6cb3\u53e3\u6e56", "Kawaguchiko", "#0072BC"], "kyoto": ["\u4eac\u90fd", "Kyoto and Uji", "#E60012"], "tokyo": ["\u6771\u4eac", "Tokyo again", "#00A040"]}, "tickets": 112140, "flightsEur": 2159.02, "food": [5500, 8000, 12000], "days": 23, "extras": [30000, 60000, 100000], "trainItems": [["Tokyo", "Narita to Kuramae, Keisei Access Express", 2800], ["Tokyo", "Metro, 3 days", 3200], ["Kawaguchiko", "Shinjuku to Shimoyoshida, Fuji Excursion train", 8020], ["Kawaguchiko", "Fujikyu line hops and e-bikes by the lake, about", 6000], ["Kyoto and Uji", "Fuji Excursion back to Shinjuku", 8020], ["Kyoto and Uji", "Sunrise sleeper, Tokyo to Himeji, Single cabin, about", 40000], ["Kyoto and Uji", "Himeji to Kyoto by Shinkansen, unreserved", 10400], ["Kyoto and Uji", "Nara, Uji and Kurama by local train", 5800], ["Kyoto and Uji", "Kyoto buses and subway, 7 days", 10000], ["Tokyo again", "Kyoto to Nagoya, unreserved, subway and Linimo to Ghibli Park", 13020], ["Tokyo again", "Nagoya to Tokyo by Nozomi", 22600], ["Tokyo again", "Metro, 10 days", 12000], ["Tokyo again", "Kamakura and Enoshima day", 4000], ["Tokyo again", "Back to Narita, Keisei", 2800]], "ticketItems": [["17 Apr", "Pagoda, ropeway and the lake", "Ropeway, 2 round trips", 2000], ["19 Apr", "Himeji at dawn, then Kyoto", "Himeji Castle, 2 tickets", 5000], ["20 Apr", "Nanzen-ji, samurai and paper", "Tenjuan garden", 1000], ["20 Apr", "Nanzen-ji, samurai and paper", "Samurai Ninja Museum", 5940], ["21 Apr", "Fushimi Inari, then Uji matcha", "Nintendo Museum", 6600], ["21 Apr", "Fushimi Inari, then Uji matcha", "Taihoan tea", 4800], ["22 Apr", "Kimono and tea ceremony", "Rikawafuku couple plan, for two", 11000], ["24 Apr", "Kibune, then Kurama Onsen", "Kurama Onsen, open-air bath", 3200], ["25 Apr", "Ghibli Park, then Tokyo", "2 Premium passes", 14600], ["27 Apr", "Nezu, Yanaka, omakase and cocktails", "Shimbashi Shimizu, nigiri for two", 50000], ["30 Apr", "Capybaras and a notebook", "Capybara caf\u00e9", 4000], ["1 May", "Kichijoji, then cinema night", "2 tickets", 4000]]};
 const state = {tier:1, rate:180};
-try{const t=localStorage.getItem('jp-tier'), r=localStorage.getItem('jp-rate'); if(t!==null&&+t>=0&&+t<=2) state.tier=+t; if(r&&+r>=100&&+r<=300) state.rate=+r;}catch(_){}
+try{const r=localStorage.getItem('jp-rate'); if(r&&+r>=100&&+r<=300) state.rate=+r;}catch(_){}
 const nf = new Intl.NumberFormat('en-US');
 const yen = n => '¥' + nf.format(Math.round(n));
 const eur = n => {const v = n/state.rate; return '€' + nf.format(v>=1000 ? Math.round(v/10)*10 : Math.round(v));};
@@ -1059,7 +1059,7 @@ function put(el, v){
 /* cost tooltips */
 function tips(c){ const t=state.tier, row=(a,b)=>`<li><span>${a}</span><b>${eur(b)}</b></li>`, T={};
   T.flights=`<ul>${row('Lufthansa, Hamburg to Narita and back, for two',DATA.flightsEur*state.rate)}</ul><p>Booked and paid.</p>`;
-  T.stay=`<ul>${DATA.stops.map(s=>row(`${DATA.meta[s.k][1]}, ${s.nights} nights × ${yen(s.nightly[t])}`+(s.fixed?' + capsule night':''),c['stay:'+s.k])).join('')}</ul><p>The places you picked, for two. Lean, Comfortable and Treat only change food and extras now.</p>`;
+  T.stay=`<ul>${DATA.stops.map(s=>row(`${DATA.meta[s.k][1]}, ${s.nights} nights × ${yen(s.nightly[t])}`+(s.fixed?' + capsule night':''),c['stay:'+s.k])).join('')}</ul><p>The places you picked, for two.</p>`;
   let last='', tr='';
   DATA.trainItems.forEach(([st,l,y])=>{ if(st!==last){ tr+=(last?'</ul>':'')+`<h5>${st}</h5><ul>`; last=st; } tr+=row(l,y); });
   T.trains=tr+`</ul><p>For two. The big ones: the night train from Tokyo to Himeji on the way to Kyoto, and the Ghibli Park day on the way back.</p>`;
