@@ -241,7 +241,6 @@ h3{font-weight:800}
    <li style="--c:#7B3FA0"><div class="r"><span>Shopping and extras</span><b class="e" data-k="sum:extras"></b></div><span class="track"><u data-bar="sum:extras"></u></span></li>
   </ul>
  </div>
- <p class="fine">Flights are the €2,159.02 you paid. Tickets and trains come from fare sites and shop listings. Stays, food and extras are my estimates for spring 2027. Exchange rate: €1 = ¥<input id="rate" type="number" min="100" max="300" value="180" aria-label="Yen per euro"></p>
 </div></section>
 
 <section class="s" id="book"><div class="wrap">
@@ -380,8 +379,6 @@ function render(){
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   state.tier = +b.dataset.t; try{localStorage.setItem('jp-tier', state.tier);}catch(_){} render();
 }));
-const rate = document.getElementById('rate'); rate.value = state.rate;
-rate.addEventListener('input',()=>{ const v=+rate.value; if(v>=100&&v<=300){ state.rate=v; try{localStorage.setItem('jp-rate',v);}catch(_){} render(); }});
 render();
 </script>
 </body>
