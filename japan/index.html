@@ -217,6 +217,20 @@ h3{font-weight:800}
  .src{columns:1}
 }
 
+
+/* rounder everything */
+.chip,.bw,.timer button{border-radius:999px}
+.bw{padding:4px 14px}
+.seg{border-radius:999px;padding:3px;gap:2px}
+.seg button{border-radius:999px;transition:background .25s,color .25s}
+.seg button+button,.s .seg button+button{border-left:0}
+.track,.track u{border-radius:999px}
+.bento{gap:10px}
+.bento .t{border-radius:18px;isolation:isolate}
+.fig{border-radius:18px}
+.sleep li.on{border-radius:999px}
+.book li{border-radius:999px}
+@media (max-width:640px){.sleep li.on,.book li{border-radius:18px}}
 /* ---------- motion and play ---------- */
 .now{display:inline-flex;align-items:center;gap:8px;margin-left:14px;font-size:14px;font-weight:600;color:var(--soft);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .now.on{opacity:1;transform:none}
